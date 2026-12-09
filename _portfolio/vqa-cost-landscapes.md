@@ -1,8 +1,8 @@
 ---
 title: "Cost Landscapes of Variational Quantum Algorithms"
 collection: portfolio
-order: 4
-excerpt: "Analysis of the cost and loss landscapes of hybrid quantum-classical algorithms and quantum neural networks, and what they mean for optimization in practice.<br/>**Role:** TODO · **Stack:** TODO · [Code](TODO)"
+order: 5
+excerpt: "Analysis of the cost and loss landscapes of hybrid quantum-classical algorithms and quantum neural networks, and what they mean for optimization in practice.<br/>**Role:** TODO · **Languages:** Python · [Code](https://github.com/LaviniaStiliadou/cost-landscapes)"
 ---
 
 **What it is.** A study of the cost landscapes of variational quantum algorithms and quantum neural networks, including the effect of entangled training data and the choice of optimizer.
@@ -11,6 +11,6 @@ excerpt: "Analysis of the cost and loss landscapes of hybrid quantum-classical a
 
 **My role.** TODO
 
-**Tech stack.** TODO (e.g. Python, Qiskit / PennyLane, simulators or hardware used)
+**Languages.** Python.
 
-**Links.** Code: TODO · Education package: [Variational Quantum Algorithms](/education/)
+**Links.** Code: [LaviniaStiliadou/cost-landscapes](https://github.com/LaviniaStiliadou/cost-landscapes)

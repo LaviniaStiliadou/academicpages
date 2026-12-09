@@ -7,7 +7,7 @@ author_profile: true
 
 I teach quantum computing at the University of Stuttgart, from the foundations to variational algorithms and quantum cloud computing, and I supervise student theses and projects on quantum software engineering.
 
-<details class="collapsible-section" markdown="1">
+<details class="collapsible-section" markdown="1" open>
 <summary>Courses <span class="collapsible-section__count">(6)</span></summary>
 
 **Quantum Computing 2** (Quanteninformatik 2)<br>
@@ -42,7 +42,7 @@ The key concepts of a high-level programming language, taught with Java: designi
 
 </details>
 
-<details class="collapsible-section" markdown="1">
+<details class="collapsible-section" markdown="1" open>
 <summary>Supervision <span class="collapsible-section__count">(26)</span></summary>
 
 Supervised theses and student projects at the University of Stuttgart: 26 in total (6 Master's theses, 6 Bachelor's theses, 14 research and development projects), 11 of them team projects with up to 7 students.

@@ -1,0 +1,47 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- include base_path -%}
+[
+{%- assign main_pages = site.pages | where_exp: "p", "p.url == '/' or p.url == '/teaching/'" -%}
+{%- for p in main_pages -%}
+  {
+    "title": {{ p.title | default: site.title | jsonify }},
+    "type": "Page",
+    "url": {{ p.url | prepend: base_path | jsonify }},
+    "meta": "",
+    "content": {{ p.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+  },
+{%- endfor -%}
+{%- for p in site.publications -%}
+  {%- capture pub_meta -%}{{ p.venue }} · {% if p.status %}{{ p.status }}{% else %}{{ p.date | date: "%Y" }}{% endif %}{%- endcapture -%}
+  {
+    "title": {{ p.title | jsonify }},
+    "type": "Publication",
+    "url": {{ p.url | prepend: base_path | jsonify }},
+    "meta": {{ pub_meta | jsonify }},
+    "content": {{ p.citation | append: " " | append: p.content | strip_html | normalize_whitespace | jsonify }}
+  },
+{%- endfor -%}
+{%- for p in site.talks -%}
+  {%- capture talk_meta -%}{{ p.type }}, {{ p.venue }}{% if p.location %}, {{ p.location }}{% endif %} · {{ p.date | date: "%B %Y" }}{%- endcapture -%}
+  {
+    "title": {{ p.title | jsonify }},
+    "type": "Talk",
+    "url": {{ p.link | default: "/talks/" | prepend: base_path | jsonify }},
+    "meta": {{ talk_meta | jsonify }},
+    "content": {{ p.content | strip_html | normalize_whitespace | jsonify }}
+  },
+{%- endfor -%}
+{%- for p in site.portfolio -%}
+  {
+    "title": {{ p.title | jsonify }},
+    "type": "Project",
+    "url": {{ p.url | prepend: base_path | jsonify }},
+    "meta": "",
+    "content": {{ p.excerpt | append: " " | append: p.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

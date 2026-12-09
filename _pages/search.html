@@ -1,0 +1,95 @@
+---
+layout: archive
+title: "Search"
+permalink: /search/
+author_profile: true
+sitemap: false
+---
+{% include base_path %}
+
+<form class="site-search" role="search" onsubmit="return false;">
+  <label for="site-search-input" class="sr-only">Search this site</label>
+  <input type="search" id="site-search-input" class="site-search__input" placeholder="Search publications, talks, projects, teaching …" autocomplete="off" autofocus>
+</form>
+<p id="site-search-status" class="site-search__status" aria-live="polite"></p>
+<div id="site-search-results"></div>
+
+<script>
+(function () {
+  var input = document.getElementById("site-search-input");
+  var status = document.getElementById("site-search-status");
+  var results = document.getElementById("site-search-results");
+  var index = null;
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function normalize(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+
+  function snippet(text, term) {
+    var plain = String(text || "");
+    var pos = normalize(plain).indexOf(term);
+    if (pos < 0) return "";
+    var start = Math.max(0, pos - 60);
+    var end = Math.min(plain.length, pos + term.length + 100);
+    var before = escapeHtml(plain.slice(start, pos));
+    var match = escapeHtml(plain.slice(pos, pos + term.length));
+    var after = escapeHtml(plain.slice(pos + term.length, end));
+    return (start > 0 ? "… " : "") + before + "<mark>" + match + "</mark>" + after + (end < plain.length ? " …" : "");
+  }
+
+  function search(query) {
+    var terms = normalize(query).split(/\s+/).filter(Boolean);
+    if (!terms.length) {
+      results.innerHTML = "";
+      status.textContent = "";
+      history.replaceState(null, "", location.pathname);
+      return;
+    }
+    history.replaceState(null, "", location.pathname + "?q=" + encodeURIComponent(query));
+
+    var hits = [];
+    index.forEach(function (item) {
+      var title = normalize(item.title), meta = normalize(item.meta), body = normalize(item.content);
+      var score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i];
+        var inTitle = title.indexOf(t) >= 0, inMeta = meta.indexOf(t) >= 0, inBody = body.indexOf(t) >= 0;
+        if (!inTitle && !inMeta && !inBody) return;
+        score += (inTitle ? 10 : 0) + (inMeta ? 4 : 0) + (inBody ? 1 : 0);
+      }
+      hits.push({ item: item, score: score });
+    });
+    hits.sort(function (a, b) { return b.score - a.score; });
+
+    status.textContent = hits.length === 1 ? "1 result" : hits.length + " results";
+    results.innerHTML = hits.map(function (h) {
+      var it = h.item;
+      var snip = normalize(it.title).indexOf(terms[0]) >= 0 ? "" : snippet(it.content, terms[0]);
+      return '<article class="site-search__result">' +
+        '<span class="site-search__type">' + escapeHtml(it.type) + '</span>' +
+        '<h2 class="archive__item-title"><a href="' + escapeHtml(it.url) + '">' + escapeHtml(it.title) + '</a></h2>' +
+        (it.meta ? '<p class="page__meta">' + escapeHtml(it.meta) + '</p>' : '') +
+        (snip ? '<p class="site-search__snippet">' + snip + '</p>' : '') +
+        '</article>';
+    }).join("");
+  }
+
+  fetch("{{ base_path }}/search.json")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      index = data;
+      var q = new URLSearchParams(location.search).get("q") || "";
+      if (q) { input.value = q; search(q); }
+      input.addEventListener("input", function () { search(input.value); });
+    })
+    .catch(function () {
+      status.textContent = "Search is currently unavailable.";
+    });
+})();
+</script>
