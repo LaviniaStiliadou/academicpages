@@ -5,8 +5,10 @@ permalink: /teaching/
 author_profile: true
 ---
 
-Courses
-======
+I teach quantum computing at the University of Stuttgart, from the foundations to variational algorithms and quantum cloud computing, and I supervise student theses and projects on quantum software engineering.
+
+<details class="collapsible-section" markdown="1">
+<summary>Courses <span class="collapsible-section__count">(6)</span></summary>
 
 **Quantum Computing 2** (Quanteninformatik 2)<br>
 *Lecturer of the exercise sessions* · Winter 2026/27
@@ -38,8 +40,11 @@ How data is stored, organized, and processed efficiently: lists, stacks, queues,
 
 The key concepts of a high-level programming language, taught with Java: designing, describing, and coding data and control structures so that students can analyze, design, and implement small programs of up to a few hundred lines on their own.
 
-Supervision
-======
+</details>
+
+<details class="collapsible-section" markdown="1">
+<summary>Supervision <span class="collapsible-section__count">(26)</span></summary>
+
 Supervised theses and student projects at the University of Stuttgart: 26 in total (6 Master's theses, 6 Bachelor's theses, 14 research and development projects), 11 of them team projects with up to 7 students.
 
 Currently supervising
@@ -73,3 +78,5 @@ Completed
 - Celikkaya, Emre: "Visual Linking between Mathematical Concepts and Quantum Low-Code Models", Bachelor's thesis.
 - Bruy, Sebastian; Gaug, Christopher; Labudda, Marius; Merkle, Simon; Schüle, Maximilian: "MUSE4Music meets QHAna", Development project.
 - Moosmann, Valentin: "Quantum Low-Code Transformations", Research project.
+
+</details>

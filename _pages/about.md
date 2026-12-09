@@ -38,8 +38,10 @@ Mentoring
 ======
 I am a mentor in **StartScience**, a mentoring program in which female PhD researchers give students a first-hand look at the path to a doctorate. This year I mentor **two students**, and it is one of the parts of my work I enjoy most. I remember how many open questions I had before starting my own PhD: what research actually looks like day to day, whether I was "ready", and how to find the right topic. Being able to share my experiences openly, including the ups and downs, and to show that there is a place for women in quantum computing and computer science, means a lot to me. And honestly, I learn just as much from my mentees as they hopefully learn from me.
 
+<!-- Education section hidden for now – re-enable together with the "Education" menu entry in _data/navigation.yml
 Education packages
 ======
 Complex topics can be explained simply. In the [Education](/education/) section, I turn concepts from my research into short, self-contained learning packages for beginners, students, and domain experts.
+-->
 
 See my [publications](/publications/) or my [ORCID profile](https://orcid.org/0009-0001-0957-6108) for a full list of my work.

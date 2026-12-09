@@ -257,3 +257,27 @@
     }
   }
 }
+
+/* Collapsible page sections (e.g. Teaching: Courses, Supervision) */
+.collapsible-section {
+  margin: 1.5em 0;
+  border-bottom: 1px solid var(--global-border-color);
+
+  > summary {
+    cursor: pointer;
+    padding: 0.5em 0;
+    font-family: $header-font-family;
+    font-size: $type-size-4;
+    font-weight: bold;
+  }
+
+  .collapsible-section__count {
+    font-weight: normal;
+    color: var(--global-text-color-light);
+    font-size: $type-size-5;
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.5em;
+  }
+}
