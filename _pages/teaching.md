@@ -5,10 +5,45 @@ permalink: /teaching/
 author_profile: true
 ---
 
+Courses
+======
+
+**Quantum Computing 2** (Quanteninformatik 2)<br>
+*Lecturer of the exercise sessions* · Winter 2026/27
+
+Deepens the quantum computing knowledge from the lecture and applies it to practical examples. The focus is on variational quantum algorithms (VQAs) and their use in optimization and quantum machine learning (QML): how they work, where they can be applied, and the challenges that come with them. A second focus is on the limits and current challenges of quantum computing, especially scalability, noise, error-proneness, training problems, and the actual practical advantage over classical methods.
+
+**Selected Topics in Quantum Computing** (Ausgewählte Themen der Quanteninformatik)<br>
+*Seminar lecturer* · Winter 2025/26, Summer 2026, Winter 2026/27
+
+A seminar for students who want to deepen their knowledge of quantum computing. It covers selected current research topics that are especially relevant for the practical implementation and further development of quantum computers, including quantum error correction and the analysis of variational quantum algorithms.
+
+**Quantum Cloud Computing**<br>
+*Seminar lecturer* · Winter 2025/26, Winter 2026/27
+
+A practical and theoretical introduction to cloud computing and how quantum computers are made accessible through cloud platforms today. Students get an overview of cloud architectures, service models (IaaS, PaaS, SaaS), and virtualization, and then explore the specific requirements of quantum computing in the cloud, such as remote access to quantum hardware and hybrid workflows. A special focus is on hands-on use of existing platforms such as IBM Quantum, Amazon Braket, and Microsoft Azure Quantum: participants run simple experiments on real quantum computers in the cloud and analyze the results.
+
+**Foundations of Quantum Computing** (Grundlagen der Quanteninformatik)<br>
+*Lecturer of the exercise sessions* · Summer 2025, Summer 2026
+
+Introduces the fundamental concepts and techniques of quantum computing and quantum information, together with the necessary background in physics and mathematics: qubits and quantum registers, register operations as the basis of a quantum assembler, entanglement, measurement, and the structure of quantum algorithms (Deutsch-Jozsa, Shor, Grover). Further topics are teleportation, superdense coding, no-cloning, the information content of qubits, decoherence, error types and error correction, and the basics of fault tolerance.
+
+**Data Structures and Algorithms** (Datenstrukturen und Algorithmen)<br>
+*Tutor* · Summer 2024, Summer 2025
+
+How data is stored, organized, and processed efficiently: lists, stacks, queues, trees, and graphs, algorithms for searching, sorting, and optimization, and the analysis of runtime and memory usage.
+
+**Programming and Software Development** (Programmierung und Softwareentwicklung)<br>
+*Tutor* · Winter 2023/24, Winter 2024/25
+
+The key concepts of a high-level programming language, taught with Java: designing, describing, and coding data and control structures so that students can analyze, design, and implement small programs of up to a few hundred lines on their own.
+
+Supervision
+======
 Supervised theses and student projects at the University of Stuttgart: 26 in total (6 Master's theses, 6 Bachelor's theses, 14 research and development projects), 11 of them team projects with up to 7 students.
 
 Currently supervising
-======
+------
 - Dallinger, Moritz: "Agentic Workflows", Research project.
 - Ceri, Serhat: "Evolving Quantum Low-Code Models", Bachelor's thesis.
 - Holzhäuer, Maximilian: "Quantum Low-Code Transformations", Bachelor's thesis.
@@ -16,7 +51,7 @@ Currently supervising
 - Basaer, Mehmethan: "Quantum Use Cases", Master's thesis.
 
 Completed
-======
+------
 - Bartenbach, Arne; Bonet, Gabriel; Hengst, Nora; Kuhn, Maximilian; Januschke, Lukas; Lokman, Fadil; Walcher, Christoph: "Integrated Quantum Ecosystem", Development project, 2023.
 - Ülger, Victor: "Analyzing the Effect of Entanglement of Training Samples on the Loss Landscape of Quantum Neural Networks", Master's thesis, 2024.
 - Altobgy, Salaheldeen Kareem: "Workflow Modeler Integration in QHAna", Bachelor's thesis, 2024.

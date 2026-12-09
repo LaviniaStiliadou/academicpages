@@ -5,11 +5,31 @@ permalink: /talks/
 author_profile: true
 ---
 
-{% if site.talkmap_link == true %}
+{% include base_path %}
 
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<div id="talk-map" role="img" aria-label="Map of talk locations" style="width:100%; height:400px; margin-bottom:2em; border-radius:4px;"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ base_path }}/talkmap/org-locations.js"></script>
+<script>
+  (function () {
+    if (typeof L === "undefined" || typeof addressPoints === "undefined" || !addressPoints.length) {
+      document.getElementById("talk-map").style.display = "none";
+      return;
+    }
+    var map = L.map("talk-map", { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var bounds = [];
+    addressPoints.forEach(function (p) {
+      L.marker([p[1], p[2]]).bindPopup(p[0]).addTo(map);
+      bounds.push([p[1], p[2]]);
+    });
+    map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
+  })();
+</script>
 
 {% assign talks_sorted = site.talks | sort: "date" | reverse %}
 {% for post in talks_sorted %}
