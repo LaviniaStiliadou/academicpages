@@ -23,7 +23,7 @@ repository               : "LaviniaStiliadou/academicpages"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "Bild_Stiliadou.jpg"
   name             : "Lavinia Stiliadou"
   pronouns         : # example: "she/her"  
   bio              : "Making quantum computing accessible through patterns and low-code platforms."
