@@ -237,7 +237,7 @@ collections:
     output: true
     permalink: /:collection/:path/
   portfolio:
-    output: true
+    output: false # projects hidden until filled out; set to true to show them again
     permalink: /projects/:path/
   talks:
     output: true
