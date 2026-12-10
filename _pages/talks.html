@@ -10,22 +10,73 @@ author_profile: true
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <div id="talk-map" role="img" aria-label="Map of talk locations" style="width:100%; height:400px; margin-bottom:2em; border-radius:4px;"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="{{ base_path }}/talkmap/org-locations.js"></script>
+<style>
+  .talk-map-tip { max-width: 320px; white-space: normal; font-size: 0.8em; line-height: 1.35; }
+  .talk-map-tip strong.talk-map-tip__place { display: block; margin-bottom: 0.3em; }
+  .talk-map-tip .talk-map-tip__talk + .talk-map-tip__talk { margin-top: 0.5em; padding-top: 0.5em; border-top: 1px solid #ddd; }
+  .talk-map-tip .talk-map-tip__meta { color: #666; }
+</style>
+<!-- Talk data for the map, generated from _talks/; coordinates come from _data/talk_locations.yml -->
+<script>
+  var talkMapTalks = [
+  {%- assign map_talks = site.talks | sort: "date" | reverse -%}
+  {%- for t in map_talks -%}
+    {%- assign coords = site.data.talk_locations[t.location] -%}
+    {%- if coords %}
+    {
+      "title": {{ t.title | jsonify }},
+      "type": {{ t.type | jsonify }},
+      "venue": {{ t.venue | jsonify }},
+      "date": {{ t.date | date: "%B %-d, %Y" | jsonify }},
+      "location": {{ t.location | jsonify }},
+      "url": {{ t.url | prepend: base_path | jsonify }},
+      "lat": {{ coords.lat }},
+      "lng": {{ coords.lng }}
+    },
+    {%- endif -%}
+  {%- endfor %}
+  ];
+</script>
 <script>
   (function () {
-    if (typeof L === "undefined" || typeof addressPoints === "undefined" || !addressPoints.length) {
+    if (typeof L === "undefined" || !talkMapTalks.length) {
       document.getElementById("talk-map").style.display = "none";
       return;
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
     }
     var map = L.map("talk-map", { scrollWheelZoom: false });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+
+    // Group talks that share a location into one marker
+    var places = {};
+    talkMapTalks.forEach(function (t) {
+      var key = t.lat + "," + t.lng;
+      (places[key] = places[key] || { lat: t.lat, lng: t.lng, location: t.location, talks: [] }).talks.push(t);
+    });
+
     var bounds = [];
-    addressPoints.forEach(function (p) {
-      L.marker([p[1], p[2]]).bindPopup(p[0]).addTo(map);
-      bounds.push([p[1], p[2]]);
+    Object.keys(places).forEach(function (key) {
+      var p = places[key];
+      var hover = '<strong class="talk-map-tip__place">' + esc(p.location) +
+        (p.talks.length > 1 ? " (" + p.talks.length + " talks)" : "") + "</strong>";
+      var click = hover;
+      p.talks.forEach(function (t) {
+        var meta = '<div class="talk-map-tip__meta">' + esc(t.venue) + " · " + esc(t.date) + "</div>";
+        hover += '<div class="talk-map-tip__talk"><em>' + esc(t.type) + ":</em> " + esc(t.title) + meta + "</div>";
+        click += '<div class="talk-map-tip__talk"><em>' + esc(t.type) + ':</em> <a href="' + esc(t.url) + '">' + esc(t.title) + "</a>" + meta + "</div>";
+      });
+      L.marker([p.lat, p.lng], { alt: p.location })
+        .bindTooltip(hover, { direction: "top", offset: [0, -30], className: "talk-map-tip", opacity: 0.95 })
+        .bindPopup(click, { className: "talk-map-tip", maxWidth: 320 })
+        .addTo(map);
+      bounds.push([p.lat, p.lng]);
     });
     map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
   })();

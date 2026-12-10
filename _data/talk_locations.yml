@@ -1,0 +1,7 @@
+# Coordinates for the talk map on /talks/.
+# The key must match the `location` field of the talk in _talks/ exactly.
+# Add a new line here whenever you add a talk in a new city.
+"Hamburg, Germany":   { lat: 53.5501721, lng: 10.0013165 }
+"Stuttgart, Germany": { lat: 48.7784485, lng: 9.1800132 }
+"Łódź, Poland":       { lat: 51.7728245, lng: 19.478486 }
+"Porto, Portugal":    { lat: 41.1502195, lng: -8.6103497 }
