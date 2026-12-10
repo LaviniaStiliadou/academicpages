@@ -2,19 +2,21 @@
 {% if include.citation %}
 Recommended citation: {{ include.citation }}<br />
 {% endif %}
-<!-- Create the variable so it exists in the event there is no citation -->
-{% assign block = "" %}
+<!-- Buttons: publication, implementation, slides, BibTeX -->
+{% assign citation_lower = include.citation | downcase %}
+<div class="publication-buttons" style="margin-top: 0.5em;">
 {% if include.paperurl %}
-{% capture block %}{{ block }}<a href="{{ include.paperurl }}">Download Paper</a> | {% endcapture %}
+  <a href="{{ include.paperurl }}" class="btn btn--small" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> Publication</a>
+{% elsif include.status or citation_lower contains "to appear" %}
+  <span class="btn btn--small btn--disabled" aria-disabled="true">To appear</span>
+{% endif %}
+{% if include.codeurl %}
+  <a href="{{ include.codeurl }}" class="btn btn--small" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> Implementation</a>
 {% endif %}
 {% if include.slidesurl %}
-{% capture block %}{{ block }}<a href="{{ include.slidesurl }}">Download Slides</a> | {% endcapture %}
+  <a href="{{ include.slidesurl }}" class="btn btn--small btn--inverse" target="_blank" rel="noopener">Slides</a>
 {% endif %}
 {% if include.bibtexurl %}
-{% capture block %}{{ block }}<a href="{{ include.bibtexurl }}">Download BibTeX</a> | {% endcapture %}
+  <a href="{{ include.bibtexurl }}" class="btn btn--small btn--inverse">BibTeX</a>
 {% endif %}
-<!-- If we have a block, display it after removing the pipe -->
-{% if block.size > 0 %}
-{% assign length = block.size | minus: 3 %}
-{{ block | slice: 0, length }}
-{% endif %}
+</div>

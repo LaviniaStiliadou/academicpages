@@ -6,6 +6,7 @@ category: conferences
 permalink: /publication/2026-01-01-low-code-quantum-algorithm-modeling-hybrid-cloud
 date: 2026-01-01
 venue: 'CLOSER 2026'
+codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-closer'
 paperurl: 'https://www.scitepress.org/publishedPapers/2026/146874/pdf/index.html'
 slidesurl: 'https://raw.githubusercontent.com/LaviniaStiliadou/bootstrap/main/slides/CLOSER2026.pdf'
 abstract: |

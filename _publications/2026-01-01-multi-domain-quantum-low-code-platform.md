@@ -6,6 +6,7 @@ category: conferences
 permalink: /publication/2026-01-01-multi-domain-quantum-low-code-platform
 date: 2026-01-01
 venue: 'QUANTICS 2026'
+codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-quantics'
 slidesurl: 'https://raw.githubusercontent.com/LaviniaStiliadou/bootstrap/main/slides/QUANTICS2026.pdf'
 abstract: |
   Quantum computing promises advantages across diverse application domains, such as finance and chemistry. However, developing quantum applications is currently challenging, as they involve quantum circuits whose behavior is defined by linear algebra and probability theory. Furthermore, programming quantum circuits relies on SDKs that require programming knowledge. Consequently, expertise is concentrated among specialists, and knowledge transfer to other domains is limited, slowing the practical adoption of quantum computing. Low-code platforms attempt to reduce this barrier by providing graphical interfaces for application creation. However, current quantum low-code platforms often lack domain-specific abstractions for defining problem structures and their solutions, limiting their applicability.

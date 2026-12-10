@@ -6,6 +6,7 @@ category: conferences
 permalink: /publication/2026-01-01-collaborative-quantum-low-code-platform
 date: 2026-01-01
 venue: 'QUANCOM 2026'
+codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-quancom'
 slidesurl: 'https://raw.githubusercontent.com/LaviniaStiliadou/bootstrap/main/slides/QUANCOM2026.pdf'
 abstract: |
   Quantum computing remains challenging for beginners and software practitioners due to its unfamiliar computational model and the need for specialized expertise in designing and testing quantum applications. In addition, developing such applications requires deep knowledge of quantum SDKs, which further increases the barrier to adoption. To address these challenges, low-code platforms offer a promising direction by enabling users to build applications through high-level abstractions rather than manual programming. However, existing quantum low-code platforms provide limited support for collaboration across users with different expertise levels.
