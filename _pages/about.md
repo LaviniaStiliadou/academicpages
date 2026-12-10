@@ -34,8 +34,10 @@ Leadership
 - Co-developing the low-code platform Qonstruct together with colleagues and student teams.
 <!-- TODO: add project leadership (e.g. "Technical lead of Qonstruct") and funded projects (name, funder, your role) if applicable -->
 
-Mentoring
+Mentoring and Outreach
 ======
+At **Girls' Day 2026**, I organized a quantum computing workshop at the Institute of Architecture of Application Systems (IAAS) together with my colleagues Alina and Ulrike, for **12 seventh-grade students** from Böblingen, Sindelfingen, and Holzgerlingen. We started with an introduction to quantum computing: what qubits are and how they differ from classical bits, what a quantum computer looks like and how it differs from a conventional computer, and why "randomness" in the classical world is often only pseudo-randomness. The students then took a quantum computer model apart to get a closer look at how this technology is built and how it works. Throughout the day, they worked with tools developed at our institute, such as the Quantum Low-Code Modeler, to build quantum applications graphically and explain them.
+
 I am a mentor in **StartScience**, a mentoring program in which female PhD researchers give students a first-hand look at the path to a doctorate. This year I mentor **two students**, and it is one of the parts of my work I enjoy most. I remember how many open questions I had before starting my own PhD: what research actually looks like day to day, whether I was "ready", and how to find the right topic. Being able to share my experiences openly, including the ups and downs, and to show that there is a place for women in quantum computing and computer science, means a lot to me. And honestly, I learn just as much from my mentees as they hopefully learn from me.
 
 <!-- Education section hidden for now – re-enable together with the "Education" menu entry in _data/navigation.yml

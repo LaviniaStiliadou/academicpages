@@ -17,9 +17,11 @@ author_profile: true
 {% for group in site.publication_authorship %}
   {% assign pubs = site.publications | where: "authorship", group[0] | reverse %}
   {% if pubs.size > 0 %}
-    <h2>{{ group[1].title }} ({{ pubs.size }})</h2><hr />
+    <details class="collapsible-section" open>
+    <summary>{{ group[1].title }} <span class="collapsible-section__count">({{ pubs.size }})</span></summary>
     {% for post in pubs %}
       {% include archive-single.html %}
     {% endfor %}
+    </details>
   {% endif %}
 {% endfor %}
