@@ -6,6 +6,7 @@ category: conferences
 permalink: /publication/2026-01-01-quantum-low-code-digital-humanities
 date: 2026-01-01
 venue: 'DH2026'
+posterurl: '/files/posters/DH2026.pdf'
 codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-dh'
 paperurl: 'https://doi.org/10.5281/zenodo.21495908'
 abstract: |
