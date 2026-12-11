@@ -4,7 +4,7 @@ collection: publications
 authorship: first
 category: conferences
 permalink: /publication/2026-01-01-quantum-low-code-digital-humanities
-date: 2026-01-01
+date: 2026-08-01  # month is real, day is a placeholder (only the year is shown)
 venue: 'DH2026'
 posterurl: '/files/posters/DH2026.pdf'
 codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-dh'

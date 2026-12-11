@@ -4,7 +4,7 @@ collection: publications
 authorship: first
 category: conferences
 permalink: /publication/2026-01-01-collaborative-quantum-low-code-platform
-date: 2026-01-01
+date: 2026-09-01  # month is real, day is a placeholder (only the year is shown)
 venue: 'QUANCOM 2026'
 codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-quancom'
 slidesurl: '/files/slides/QUANCOM2026.pdf'

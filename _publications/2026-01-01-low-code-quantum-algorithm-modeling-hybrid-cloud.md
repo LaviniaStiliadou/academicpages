@@ -4,7 +4,7 @@ collection: publications
 authorship: first
 category: conferences
 permalink: /publication/2026-01-01-low-code-quantum-algorithm-modeling-hybrid-cloud
-date: 2026-01-01
+date: 2026-05-01  # month is real, day is a placeholder (only the year is shown)
 venue: 'CLOSER 2026'
 codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-closer'
 paperurl: 'https://www.scitepress.org/publishedPapers/2026/146874/pdf/index.html'

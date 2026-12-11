@@ -4,7 +4,7 @@ collection: publications
 authorship: first
 category: conferences
 permalink: /publication/2026-01-01-multi-domain-quantum-low-code-platform
-date: 2026-01-01
+date: 2026-07-01  # month is real, day is a placeholder (only the year is shown)
 venue: 'QUANTICS 2026'
 codeurl: 'https://github.com/UST-QuAntiL/QuantME-UseCases/tree/master/2026-quantics'
 slidesurl: '/files/slides/QUANTICS2026.pdf'
