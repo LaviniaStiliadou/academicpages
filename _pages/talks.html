@@ -15,6 +15,7 @@ author_profile: true
   .talk-map-tip strong.talk-map-tip__place { display: block; margin-bottom: 0.3em; }
   .talk-map-tip .talk-map-tip__talk + .talk-map-tip__talk { margin-top: 0.5em; padding-top: 0.5em; border-top: 1px solid #ddd; }
   .talk-map-tip .talk-map-tip__meta { color: #666; }
+  .talk-map-hover { position: fixed; z-index: 10000; display: none; pointer-events: none; background: #fff; color: #222; padding: 6px 8px; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); opacity: 0.97; }
 </style>
 <!-- Talk data for the map, generated from _talks/; coordinates come from _data/talk_locations.yml -->
 <script>
@@ -62,6 +63,30 @@ author_profile: true
       (places[key] = places[key] || { lat: t.lat, lng: t.lng, location: t.location, talks: [] }).talks.push(t);
     });
 
+    /* Hover box lives on <body> (not inside the map), so the map edges cannot clip it.
+       It is placed above the marker, or below if there is no room, and kept inside the window. */
+    var tip = document.createElement("div");
+    tip.className = "talk-map-tip talk-map-hover";
+    document.body.appendChild(tip);
+    function showTip(marker, html) {
+      var icon = marker.getElement();
+      if (!icon) return;
+      tip.innerHTML = html;
+      tip.style.display = "block";
+      var r = icon.getBoundingClientRect(), gap = 8, edge = 8;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = r.left + r.width / 2 - w / 2;
+      left = Math.max(edge, Math.min(left, window.innerWidth - w - edge));
+      var top = r.top - h - gap;
+      if (top < edge) top = r.bottom + gap;
+      top = Math.max(edge, Math.min(top, window.innerHeight - h - edge));
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+    function hideTip() { tip.style.display = "none"; }
+    map.on("movestart zoomstart popupopen", hideTip);
+    window.addEventListener("scroll", hideTip, { passive: true });
+
     var bounds = [];
     Object.keys(places).forEach(function (key) {
       var p = places[key];
@@ -73,10 +98,11 @@ author_profile: true
         hover += '<div class="talk-map-tip__talk"><em>' + esc(t.type) + ":</em> " + esc(t.title) + meta + "</div>";
         click += '<div class="talk-map-tip__talk"><em>' + esc(t.type) + ':</em> <a href="' + esc(t.url) + '">' + esc(t.title) + "</a>" + meta + "</div>";
       });
-      L.marker([p.lat, p.lng], { alt: p.location })
-        .bindTooltip(hover, { direction: "top", offset: [0, -30], className: "talk-map-tip", opacity: 0.95 })
+      var marker = L.marker([p.lat, p.lng], { alt: p.location })
         .bindPopup(click, { className: "talk-map-tip", maxWidth: 320 })
         .addTo(map);
+      marker.on("mouseover", function () { if (!marker.isPopupOpen()) showTip(marker, hover); });
+      marker.on("mouseout click", hideTip);
       bounds.push([p.lat, p.lng]);
     });
     map.fitBounds(bounds, { padding: [40, 40], maxZoom: 6 });
