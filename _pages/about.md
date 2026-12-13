@@ -21,11 +21,11 @@ Research interests
 
 Skills
 ======
-- **Quantum programming:** Python, OpenQASM 3, quantum circuit design and transformation
+- **Quantum programming:** Qiskit, OpenQASM 3, quantum circuit design and transformation
 - **Quantum algorithms:** variational quantum algorithms, quantum neural networks, quantum machine learning, warm-starting
 - **Quantum software engineering:** low-code platforms, model-to-code transformation, patterns, hybrid quantum-classical workflows
 - **Cloud and workflows:** orchestration and observability of quantum workflows across hybrid and multi-cloud environments
-- **Platforms:** Qonstruct, QHAna
+- **Platforms:** Qonstruct, Quantum Workflow Modeler, QHAna
 <!-- TODO: please verify and complete: SDKs (Qiskit, PennyLane, ...), quantum hardware/providers used (IBM Quantum, AWS Braket, IonQ, ...), languages/frameworks (TypeScript, React, Flask, Docker, Kubernetes, BPMN/Camunda, ...) -->
 
 Leadership
