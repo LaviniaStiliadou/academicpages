@@ -10,10 +10,8 @@
 #     url: /talks/
 
 main:
-  # Projects hidden until filled out – to show again: uncomment this, set
-  # portfolio output: true in _config.yml, remove published: false in _pages/portfolio.html
-  # - title: "Projects"
-  #   url: /projects/
+  - title: "Projects"
+    url: /projects/
 
   - title: "Publications"
     url: /publications/

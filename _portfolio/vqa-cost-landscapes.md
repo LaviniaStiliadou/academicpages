@@ -1,7 +1,8 @@
 ---
 title: "Cost Landscapes of Variational Quantum Algorithms"
 collection: portfolio
-order: 5
+order: 6
+published: false # hidden for now
 excerpt: "Analysis of the cost and loss landscapes of hybrid quantum-classical algorithms and quantum neural networks, and what they mean for optimization in practice.<br/>**Role:** TODO · **Languages:** Python · [Code](https://github.com/LaviniaStiliadou/cost-landscapes)"
 ---
 
