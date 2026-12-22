@@ -7,6 +7,8 @@ excerpt: "Open-source, collaborative low-code platform: model quantum applicatio
 
 **What it does.** Qonstruct is a collaborative low-code modeling environment for designing, transforming, and executing quantum applications. Users build quantum application models from graphical building blocks instead of writing SDK code. The models are transformed into OpenQASM circuits or executable quantum workflows and sent to connected execution services.
 
+**My role.** Initiator and technical lead: concept, architecture, frontend development, and supervision of the student team.
+
 **Features.**
 - Visual low-code modeling of quantum algorithms and hybrid applications
 - Real-time collaboration on shared models
@@ -14,8 +16,6 @@ excerpt: "Open-source, collaborative low-code platform: model quantum applicatio
 - Domain profiles with domain-specific elements, e.g. for finance, logistics, and the digital humanities
 - Integration of pattern solutions and reusable user templates
 - OpenQASM import, plus JSON and diagram import/export
-
-**My role.** Initiator and technical lead: concept, architecture, frontend development, and supervision of the student team.
 
 **Languages.** TypeScript (main language), CSS, Shell; generated circuits in OpenQASM 3.
 

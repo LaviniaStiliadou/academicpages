@@ -7,12 +7,12 @@ excerpt: "Plugin-based platform for running classical and quantum data analysis 
 
 **What it does.** QHAna is a plugin-based platform for running data analysis and machine learning, both classical and quantum, as reproducible experiments. Each step is provided by a plugin, and plugins can be chained into workflows. Plugins include classical and quantum machine learning, data synthesis, visualization, the NISQ Analyzer, workflow execution, and integrations with the Pattern Atlas, the Quantum Workflow Modeler, and the low-code modeler.
 
+**My role.** Contributor and supervisor of student projects on plugin usability and workflow integration.
+
 **Architecture.**
 - **Plugin runner:** hosts the plugins and runs them as asynchronous tasks
 - **Backend:** REST backend that manages experiments, data, and plugin results
 - **UI:** web interface for running plugins and inspecting results
-
-**My role.** Contributor and supervisor of student projects on plugin usability and workflow integration.
 
 **Contributions.** Supervised student work on workflow modeler integration, the usability of QHAna plugins, workflow splitting, the integration of patterns and low-code tools, and the *MUSE4Music meets QHAna* development project (see [Teaching](/teaching/)).
 

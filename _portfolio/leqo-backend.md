@@ -7,6 +7,8 @@ excerpt: "REST backend of the LEQO framework that turns Qonstruct low-code model
 
 **What it does.** The LEQO backend provides the REST API behind [Qonstruct](/projects/qonstruct/). It retrieves OpenQASM implementations for the low-code nodes and merges a whole low-code model into one OpenQASM program that is compatible with Qiskit.
 
+**My role.** I initiated the workflow transformation, which turns low-code models into executable quantum workflows, co-designed the transformation pipeline, and supervised the student developers.
+
 **Features.**
 - Merges low-code models into a single OpenQASM 3 program
 - Transforms hybrid low-code models into executable quantum workflows
@@ -14,8 +16,6 @@ excerpt: "REST backend of the LEQO framework that turns Qonstruct low-code model
 - Reuses ancilla qubits automatically to save qubits
 - Supports nested control-flow nodes (If-Then-Else, Repeat)
 - Designed to be extensible, e.g. with export providers for other platforms such as Amazon Braket
-
-**My role.** I initiated the workflow transformation, which turns low-code models into executable quantum workflows, co-designed the transformation pipeline, and supervised the student developers.
 
 **Languages.** Python (main language), OpenQASM.
 

@@ -7,9 +7,9 @@ excerpt: "Proven solutions captured as patterns for composing quantum algorithms
 
 **What it is.** Patterns that capture proven solutions for building quantum applications, so that developers can reuse them instead of starting from scratch. The patterns are linked into pattern languages and published in the Pattern Atlas, where they can be browsed and connected to concrete implementations.
 
-**Results.** *Fundamental Patterns for Composing Quantum Algorithms* (IQSOFT 2025, Best Paper Award), *Patterns for Quantum Machine Learning* (PATTERNS 2025, Best Paper Award), and *Harnessing Patterns to Support the Development of Hybrid Quantum Applications* (ICSCA 2025). The patterns are also integrated into [Qonstruct](/projects/qonstruct/) and [QHAna](/projects/qhana/).
-
 **My role.** Contributor to the quantum computing patterns. I also supervised student projects on the Pattern Atlas.
+
+**Results.** *Fundamental Patterns for Composing Quantum Algorithms* (IQSOFT 2025, Best Paper Award), *Patterns for Quantum Machine Learning* (PATTERNS 2025, Best Paper Award), and *Harnessing Patterns to Support the Development of Hybrid Quantum Applications* (ICSCA 2025). The patterns are also integrated into [Qonstruct](/projects/qonstruct/) and [QHAna](/projects/qhana/).
 
 **Languages.** The pattern content is maintained as SQL data and Liquibase changelogs for a PostgreSQL database.
 
